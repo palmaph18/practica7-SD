@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Cliente Web Flask</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 40px; }
+        .panel { background: #f4f4f9; padding: 20px; border-radius: 8px; margin-bottom: 20px; }
+        button { padding: 8px 15px; cursor: pointer; }
+        #resultado { background: #333; color: #0f0; padding: 15px; border-radius: 5px; font-family: monospace;}
+    </style>
+</head>
+<body>
+
+    <h1>Cliente Web API</h1>
+
+    <div class="panel">
+        <label>Tu Nombre:</label>
+        <input type="text" id="inputNombre" value="Estudiante">
+        <br><br>
+        <button onclick="probarGET()">1. Probar GET (/hola?nombre=...)</button>
+        <button onclick="probarPOST()">2. Probar POST (/hola)</button>
+        <button onclick="probarClima()">3. Probar GET (/clima)</button>
+    </div>
+
+    <h3>Respuesta del Servidor:</h3>
+    <pre id="resultado">Esperando petición...</pre>
+
+    <script>
+        const urlBase = "http://localhost:5000";
+
+        // Equivalente a requests.get(url, params={"nombre": ...})
+        function probarGET() {
+            const nombre = document.getElementById("inputNombre").value;
+            
+            fetch(`${urlBase}/hola?nombre=${encodeURIComponent(nombre)}`)
+                .then(respuesta => respuesta.json())
+                .then(datos => {
+                    document.getElementById("resultado").innerText = datos.mensaje;
+                })
+                .catch(error => console.error("Error:", error));
+        }
+
+        // Equivalente a requests.post(url, json={"nombre": ...})
+        function probarPOST() {
+            const nombre = document.getElementById("inputNombre").value;
+            const payload = { nombre: nombre };
+
+            fetch(`${urlBase}/hola`, {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json" // Le decimos que enviamos JSON
+                },
+                body: JSON.stringify(payload) // Convertimos el diccionario a texto JSON
+            })
+            .then(respuesta => respuesta.json())
+            .then(datos => {
+                document.getElementById("resultado").innerText = datos.mensaje;
+            })
+            .catch(error => console.error("Error:", error));
+        }
+
+        // Petición sencilla sin parametros
+        function probarClima() {
+            fetch(`${urlBase}/clima`)
+                .then(respuesta => respuesta.json())
+                .then(datos => {
+                    const texto = `Ciudad: ${datos.ciudad}\nClima: ${datos.clima.estado}\nTemperatura: ${datos.clima.temp}°C`;
+                    document.getElementById("resultado").innerText = texto;
+                })
+                .catch(error => console.error("Error:", error));
+        }
+    </script>
+
+</body>
+</html>
