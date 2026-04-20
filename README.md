@@ -27,16 +27,19 @@ Para evitar el problema de CORS (Cross-Origin Resource Sharing) y simular el ent
 ```bash
 python3 holamundoWsServidor.py
 ```
+![Servidor Flask](assets/img_servidor.png)
 
 2. Terminal 2 (Frontend Consola): Consume la API por medio de la terminal
 ```bash
 python3 cliente_cli1.py
 ```
+![Cliente consola](assets/img_cliente_consola.png)
 
 3. Terminal 3 (Fronted - Puerto 8000): Levanta un servidor web estático para la interfaz gráfica
 ```bash
 python3 -m http.server 8000
 ```
+![Cliente web](assets/img_cliente_web.png)
 
 ### 3. Para el cliente web
 Abre un navegador web y navega a: http://localhost:8000/index.html
