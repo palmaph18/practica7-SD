@@ -18,7 +18,9 @@ El sistema está compuesto de tres partes:
 
 ### 1. Preparar el entorno del Servidor
 Es necesario contar con Python instalado y agregar las librerías requeridas:
+```bash
 pip install flask flask-cors requests
+```
 
 ### 2. Levantar los servicios
 Para evitar el problema de CORS (Cross-Origin Resource Sharing) y simular el entorno real de despliegue, es necesario levantar el backend y el frontend en terminales separadas.
